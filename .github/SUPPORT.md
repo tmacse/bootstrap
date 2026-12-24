@@ -1,11 +1,7 @@
-### Bug reports
+# Bootstrap 4 fork support
 
-See the [contributing guidelines](CONTRIBUTING.md) for sharing bug reports.
+For a reproducible problem, start with the [browser checks](../maintenance/README.md). Include the commit, browser version, viewport, expected behavior and actual result in a [proposed regression test](CONTRIBUTING.md).
 
-### How-to
+This fork accepts pull requests. There is no dedicated help desk or guaranteed response time. Keep confidential code, logs, customer data and unpublished security details out of public reports.
 
-For general troubleshooting or help getting started:
-
-- Join [the official Slack room](https://bootstrap-slack.herokuapp.com/).
-- Chat with fellow Bootstrappers in IRC. On the `irc.freenode.net` server, in the `##bootstrap` channel.
-- Ask and explore Stack Overflow with the [`bootstrap-4`](https://stackoverflow.com/questions/tagged/bootstrap-4) tag.
+[Historical upstream support notes](UPSTREAM-SUPPORT.md)
