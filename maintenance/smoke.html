@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bootstrap 4 compatibility check</title>
+<link rel="stylesheet" href="../dist/css/bootstrap.min.css">
+<main class="container">
+  <h1>Bootstrap 4 compatibility check</h1>
+  <div class="row" id="grid"><div class="col-md-6" id="column">Responsive grid</div></div>
+  <button class="btn btn-primary" id="toggle" data-toggle="button" aria-pressed="false">Toggle</button>
+  <div id="panel" class="collapse">Panel</div>
+  <div id="notice" class="alert alert-info">Notice <button data-dismiss="alert">Dismiss</button></div>
+  <pre id="result">Checks incomplete</pre>
+</main>
+<script src="../assets/js/vendor/jquery-slim.min.js"></script>
+<script src="../dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function ($) {
+  var result = document.getElementById('result')
+  var checks = []
+  function check(name, ok) {
+    checks.push((ok ? 'PASS ' : 'FAIL ') + name)
+    result.textContent = checks.join('\n')
+    if (!ok) throw new Error(name)
+  }
+  var ratio = $('#column').outerWidth() / $('#grid').outerWidth()
+  var wide = window.matchMedia('(min-width: 768px)').matches
+  check(wide ? 'half width' : 'full width', Math.abs(ratio - (wide ? 0.5 : 1)) < 0.01)
+  var button = $('#toggle')
+  button[0].click()
+  check('toggle on', button.hasClass('active') && button.attr('aria-pressed') === 'true')
+  button[0].click()
+  check('toggle off', !button.hasClass('active') && button.attr('aria-pressed') === 'false')
+  $('[data-dismiss="alert"]')[0].click()
+  check('dismiss alert', !document.getElementById('notice'))
+  var panel = $('#panel')
+  check('initially hidden', !panel.is(':visible'))
+  panel.one('shown.bs.collapse', function () {
+    check('expand', panel.is(':visible') && panel.hasClass('show'))
+    panel.collapse('hide')
+  }).one('hidden.bs.collapse', function () {
+    check('collapse', !panel.is(':visible') && !panel.hasClass('show'))
+    result.dataset.status = 'passed'
+  }).collapse('show')
+})(window.jQuery)
+</script>
+</html>
