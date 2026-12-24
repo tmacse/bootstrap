@@ -8,7 +8,7 @@ GIT
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.0)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     base64 (0.3.0)
     bigdecimal (3.3.1)
@@ -65,7 +65,7 @@ GEM
     logger (1.7.0)
     mercenary (0.3.6)
     mini_portile2 (2.8.9)
-    nokogiri (1.19.4)
+    nokogiri (1.19.5)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
     pathutil (0.16.2)
@@ -90,7 +90,7 @@ PLATFORMS
   x64-mingw32
 
 DEPENDENCIES
-  addressable (>= 2.8.0, < 3.0)
+  addressable (>= 2.10.0, < 3.0)
   base64 (~> 0.3)
   bigdecimal (~> 3.1)
   bundler-audit (~> 0.9)
@@ -101,7 +101,7 @@ DEPENDENCIES
   jekyll-toc (~> 0.5.1)
   kramdown (>= 2.5.2, < 3.0)
   kramdown-parser-gfm (~> 1.1)
-  nokogiri (>= 1.19.4, < 2.0)
+  nokogiri (>= 1.19.5, < 2.0)
   webrick!
 
 RUBY VERSION
