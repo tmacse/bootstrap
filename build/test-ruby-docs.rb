@@ -27,8 +27,8 @@ end
 
 # Assert the actual loaded libraries, rather than trusting only lockfile text.
 minimum_versions = {
-  'jekyll' => '3.10.0', 'kramdown' => '2.5.2', 'nokogiri' => '1.19.4',
-  'addressable' => '2.8.0', 'ffi' => '1.17.4', 'rexml' => '3.4.4'
+  'jekyll' => '3.10.0', 'kramdown' => '2.5.2', 'nokogiri' => '1.19.5',
+  'addressable' => '2.10.0', 'ffi' => '1.17.4', 'rexml' => '3.4.4'
 }
 minimum_versions.each do |name, minimum|
   actual = Gem.loaded_specs.fetch(name).version

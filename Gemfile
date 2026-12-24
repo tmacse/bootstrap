@@ -11,8 +11,8 @@ group :development, :test do
   # Keep Jekyll's existing Markdown dialect while closing parser advisories.
   gem 'kramdown', '>= 2.5.2', '< 3.0'
   gem 'kramdown-parser-gfm', '~> 1.1'
-  gem 'nokogiri', '>= 1.19.4', '< 2.0'
-  gem 'addressable', '>= 2.8.0', '< 3.0'
+  gem 'nokogiri', '>= 1.19.5', '< 2.0'
+  gem 'addressable', '>= 2.10.0', '< 3.0'
   gem 'ffi', '>= 1.17.4', '< 2.0'
   # SafeYAML and Liquid still require libraries extracted from Ruby 3.4.
   gem 'base64', '~> 0.3'

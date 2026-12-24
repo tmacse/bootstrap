@@ -19,6 +19,8 @@ const micromatch = require('micromatch')
 const SauceTunnel = require('sauce-tunnel')
 const vnu = require('vnu-jar')
 const vnuLegacy = require('./vnu-legacy')
+const workbox = require('workbox-build')
+const workboxConfig = require('./workbox.config.json')
 
 const yamlPath = path.dirname(require.resolve('js-yaml/package.json'))
 const yamlVersion = require(path.join(yamlPath, 'package.json')).version
@@ -183,7 +185,33 @@ async function testSauceTransport() {
   }
 }
 
+async function testPrecachePatterns() {
+  // An incompatible glob/minimatch pair can silently produce an empty manifest.
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'workbox-check-'))
+  const files = ['_gh_pages/index.html', '_gh_pages/assets/site.css', '_gh_pages/assets/app.js']
+  try {
+    fs.mkdirSync(path.join(directory, '_gh_pages', 'assets'), {
+      recursive: true
+    })
+    files.concat('_gh_pages/assets/app.js.map', 'outside.html').forEach((file) => {
+      fs.writeFileSync(path.join(directory, file), 'fixture')
+    })
+    const result = await workbox.getManifest({
+      globDirectory: directory,
+      globPatterns: workboxConfig.globPatterns
+    })
+    assert.deepStrictEqual(result.warnings, [])
+    assert.deepStrictEqual(result.manifestEntries.map((entry) => entry.url).sort(), files.sort())
+  } finally {
+    fs.rmSync(directory, {
+      recursive: true,
+      force: true
+    })
+  }
+}
+
 async function testAll() {
+  await testPrecachePatterns()
   testHTMLGate()
   await testStatusAPI()
   await testSauceTransport()
